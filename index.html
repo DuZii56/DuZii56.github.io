@@ -381,7 +381,18 @@
 </main>
 
 <footer>
-  <div class="wrap">Robert Dusing, Dayton, Ohio. Updated November 2026.</div>
+    <div class="wrap">Robert Dusing, Dayton, Ohio. Updated <time id="updated">November 2026</time>.</div>
 </footer>
+<script>
+  fetch("https://api.github.com/repos/DuZii56/DuZii56.github.io/commits?per_page=1")
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (data) {
+      if (!data || !data[0]) return;
+      var d = new Date(data[0].commit.committer.date);
+      document.getElementById("updated").textContent =
+        d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+    })
+    .catch(function () {});
+</script>
 </body>
 </html>
